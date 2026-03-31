@@ -9,6 +9,7 @@
    - `postgres-assistant` - PostgreSQL database operations expert
    - `sqlite-assistant` - SQLite database operations expert
 4. **Secure Configuration** - Using environment variables for database credentials
+5. **Token Efficiency Controls** - Hard limits and cost-conscious query patterns
 
 ### Files Created/Modified:
 - ✅ `/prompts/postgres-assistant.txt` - PostgreSQL agent prompt
@@ -82,29 +83,48 @@ After setting environment variables:
 
 ## Usage Examples
 
-### Using the SQLite Assistant:
+### Using the SQLite Assistant (Token-Efficient):
 ```
 Ask the sqlite-assistant agent:
 "Show me the structure of the example database"
-"Query all users and their posts"
-"Help me optimize this SQLite query"
+"What are the summary statistics for the users table?"
+"Help me understand the relationships between tables"
+"Can I see 5 sample users?" (agent will show schema first, then ask permission)
 ```
 
-### Using the PostgreSQL Assistant:
+### Using the PostgreSQL Assistant (Token-Efficient):
 ```  
 Ask the postgres-assistant agent:
-"Show me all tables in the database"
-"Analyze the performance of this query"
-"Help me create an index for better performance"
+"Show me all tables and their structures in the database"
+"What are the aggregate statistics for the orders table?"
+"Analyze the performance characteristics of this query"
+"Help me create an optimized index strategy"
 ```
 
-## Security Features
+### Example Agent Responses:
+Both agents will follow this pattern:
+1. **Schema Analysis**: Show table structure first
+2. **Summary Statistics**: Provide counts, ranges, key metrics
+3. **Permission Request**: "Would you like to see 5 sample rows?"
+4. **Efficient Query**: Small result sets with explanations
+5. **Cost Notice**: "Keeping results small for cost efficiency"
+
+## Security & Token Efficiency Features
 
 ✅ **Environment Variables** - No hardcoded credentials
 ✅ **Local Execution** - No data transmitted externally  
 ✅ **Agent Isolation** - Each agent only has access to its database tools
 ✅ **Permission Controls** - Agents cannot execute bash commands
-✅ **Read Preference** - Agents recommend read-only operations when possible
+✅ **Token Cost Control** - Hard limits prevent expensive queries
+✅ **Efficient Query Patterns** - Schema-first, aggregation-focused approach
+
+### Token Management Features:
+- **Hard Row Limits**: Maximum 10 rows of data, default 5 rows
+- **Schema-First Approach**: Always show structure before data
+- **Aggregation Preference**: COUNT/SUM/AVG over raw data dumps
+- **Permission Requests**: Agents ask before showing sample data
+- **Cost Transparency**: Agents explain when limiting results for efficiency
+- **Query Pattern Guidance**: Efficient alternatives to expensive operations
 
 ## Troubleshooting
 
