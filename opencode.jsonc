@@ -1,0 +1,129 @@
+{
+	"$schema": "https://opencode.ai/config.json",
+	"mcp": {
+		"chrome-devtools": {
+			"type": "local",
+			"command": [
+				"npx",
+				"-y",
+				"chrome-devtools-mcp@latest"
+			],
+			"enabled": true,
+		},
+		"toolbox-postgres": {
+			"type": "local",
+			"command": [
+				"npx",
+				"-y",
+				"@toolbox-sdk/server",
+				"--prebuilt=postgres"
+			],
+			"enabled": true,
+			"env": {
+				"POSTGRES_HOST": "${OPENCODE_POSTGRES_HOST}",
+				"POSTGRES_PORT": "${OPENCODE_POSTGRES_PORT}",
+				"POSTGRES_DATABASE": "${OPENCODE_POSTGRES_DATABASE}",
+				"POSTGRES_USER": "${OPENCODE_POSTGRES_USER}",
+				"POSTGRES_PASSWORD": "${OPENCODE_POSTGRES_PASSWORD}"
+			}
+		},
+		"toolbox-sqlite": {
+			"type": "local",
+			"command": [
+				"npx",
+				"-y",
+				"@toolbox-sdk/server",
+				"--prebuilt=sqlite"
+			],
+			"enabled": true,
+			"env": {
+				"SQLITE_DATABASE": "${OPENCODE_SQLITE_DATABASE}"
+			}
+		}
+	},
+	"tools": {
+		"chrome-devtools": false
+	},
+	"agent": {
+		"web-tester": {
+			"description": "Agent specialized in web testing and browser automation",
+			"tools": {
+				"chrome-devtools*": true // Enable all Chrome DevTools MCP tools for this agent
+			}
+		},
+		"frontend-security": {
+			"description": "Performs security audits of frontend and Next.js codebases with Chrome DevTools",
+			"mode": "subagent",
+			"temperature": 0.1,
+			"tools": {
+				"write": false,
+				"edit": false,
+				"bash": false,
+				"chrome-devtools*": true
+			},
+			"permissions": {
+				"edit": "deny",
+				"bash": {
+					"*": "deny",
+					"grep *": "allow",
+					"find *": "allow",
+					"ls *": "allow",
+					"cat *": "allow"
+				}
+			},
+			"prompt": "{file:./prompts/frontend-security.txt}"
+		},
+		"postgres-assistant": {
+			"description": "Specialized PostgreSQL database assistant for schema exploration, query development, and database operations",
+			"mode": "subagent",
+			"temperature": 0.1,
+			"tools": {
+				"postgres*": true,
+				"read": true,
+				"write": false,
+				"edit": false,
+				"bash": false,
+				"grep": true,
+				"glob": true
+			},
+			"permissions": {
+				"bash": "deny"
+			},
+			"prompt": "{file:./prompts/postgres-assistant.txt}"
+		},
+		"sqlite-assistant": {
+			"description": "Specialized SQLite database assistant for local database operations, development, and optimization",
+			"mode": "subagent",
+			"temperature": 0.1,
+			"tools": {
+				"sqlite*": true,
+				"read": true,
+				"write": false,
+				"edit": false,
+				"bash": false,
+				"grep": true,
+				"glob": true
+			},
+			"permissions": {
+				"bash": "deny"
+			},
+			"prompt": "{file:./prompts/sqlite-assistant.txt}"
+		},
+		"quick-cheap": {
+			"description": "Fast and cost-effective agent using Gemini Flash Lite for rapid responses",
+			"mode": "primary",
+			"model": "google/gemini-flash-lite-latest",
+			"temperature": 0.2,
+			"steps": 5,
+			"tools": {
+				"read": true,
+				"write": false,
+				"edit": true,
+				"bash": false,
+				"grep": true,
+				"glob": true
+			},
+			"prompt": "You are a fast, efficient coding assistant powered by Gemini Flash Lite. Provide quick, accurate, and concise responses with minimal overhead. Focus on being helpful while optimizing for speed and cost-effectiveness. When writing code, aim for clean, simple solutions. When explaining concepts, be direct and to the point."
+		}
+	}
+}
