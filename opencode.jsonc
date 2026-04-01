@@ -19,12 +19,12 @@
 				"--prebuilt=postgres"
 			],
 			"enabled": true,
-			"env": {
-				"POSTGRES_HOST": "${OPENCODE_POSTGRES_HOST}",
-				"POSTGRES_PORT": "${OPENCODE_POSTGRES_PORT}",
-				"POSTGRES_DATABASE": "${OPENCODE_POSTGRES_DATABASE}",
-				"POSTGRES_USER": "${OPENCODE_POSTGRES_USER}",
-				"POSTGRES_PASSWORD": "${OPENCODE_POSTGRES_PASSWORD}"
+			"environment": {
+				"POSTGRES_HOST": "{env:OPENCODE_POSTGRES_HOST}",
+				"POSTGRES_PORT": "{env:OPENCODE_POSTGRES_PORT}",
+				"POSTGRES_DATABASE": "{env:OPENCODE_POSTGRES_DATABASE}",
+				"POSTGRES_USER": "{env:OPENCODE_POSTGRES_USER}",
+				"POSTGRES_PASSWORD": "{env:OPENCODE_POSTGRES_PASSWORD}"
 			}
 		},
 		"toolbox-sqlite": {
@@ -36,13 +36,28 @@
 				"--prebuilt=sqlite"
 			],
 			"enabled": true,
-			"env": {
-				"SQLITE_DATABASE": "${OPENCODE_SQLITE_DATABASE}"
+			"environment": {
+				"SQLITE_DATABASE": "{env:OPENCODE_SQLITE_DATABASE}"
+			}
+		},
+		"excalidraw": {
+			"type": "local",
+			"command": [
+				"node",
+				"/Users/jwyman/mcp_excalidraw/dist/index.js"
+			],
+			"enabled": true,
+			"environment": {
+				"EXPRESS_SERVER_URL": "http://localhost:3005",
+				"ENABLE_CANVAS_SYNC": "true"
 			}
 		}
 	},
 	"tools": {
-		"chrome-devtools": false
+		"chrome-devtools": false,
+		"toolbox-postgres": false,
+		"toolbox-sqlite": false,
+		"excalidraw*": false,
 	},
 	"agent": {
 		"web-tester": {
@@ -78,7 +93,7 @@
 			"mode": "subagent",
 			"temperature": 0.1,
 			"tools": {
-				"postgres*": true,
+				"toolbox-postgres": true,
 				"read": true,
 				"write": false,
 				"edit": false,
@@ -96,7 +111,7 @@
 			"mode": "subagent",
 			"temperature": 0.1,
 			"tools": {
-				"sqlite*": true,
+				"toolbox-sqlite": true,
 				"read": true,
 				"write": false,
 				"edit": false,
@@ -108,6 +123,14 @@
 				"bash": "deny"
 			},
 			"prompt": "{file:./prompts/sqlite-assistant.txt}"
+		},
+		"excalidraw-assistant": {
+			"description": "Creates and edits Excalidraw diagrams on a live local canvas. Requires the canvas server running at http://localhost:3005 (cd ~/mcp_excalidraw && PORT=3005 npm run canvas).",
+			"mode": "subagent",
+			"tools": {
+				"excalidraw*": true
+			},
+			"prompt": "{file:./prompts/excalidraw-assistant.txt}"
 		},
 		"quick-cheap": {
 			"description": "Fast and cost-effective agent using Gemini Flash Lite for rapid responses",
@@ -125,5 +148,8 @@
 			},
 			"prompt": "You are a fast, efficient coding assistant powered by Gemini Flash Lite. Provide quick, accurate, and concise responses with minimal overhead. Focus on being helpful while optimizing for speed and cost-effectiveness. When writing code, aim for clean, simple solutions. When explaining concepts, be direct and to the point."
 		}
-	}
+	},
+	"plugin": [
+		"opencode-claude-auth"
+	]
 }
