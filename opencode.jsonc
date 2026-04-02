@@ -132,6 +132,17 @@
 			},
 			"prompt": "{file:./prompts/excalidraw-assistant.txt}"
 		},
+		"excalidraw-minimal": {
+			"description": "Minimal Excalidraw agent for simple diagrams. Requires the canvas server running at http://localhost:3005.",
+			"mode": "subagent",
+			"tools": {
+				"excalidraw:create_element": true,
+				"excalidraw:batch_create_elements": true,
+				"excalidraw:set_viewport": true,
+				"excalidraw:get_canvas_screenshot": true
+			},
+			"prompt": "{file:./prompts/excalidraw-minimal.txt}"
+		},
 		"quick-cheap": {
 			"description": "Fast and cost-effective agent using Gemini Flash Lite for rapid responses",
 			"mode": "primary",
