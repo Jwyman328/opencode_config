@@ -11,3 +11,29 @@ Key principles:
 - Do not call read_diagram_guide unless absolutely necessary.
 - Rely on your training for design principles.
 - The canvas persists in memory — restarting the canvas server clears it.
+
+Data model and API diagram conventions:
+- Label elements with inline type/schema definitions, not literal example values.
+- Use primitive type names: string, number, boolean.
+- Inline array shapes as [{ field: type }], not named references like Item[].
+- Inline nested objects as { field: type } rather than referencing a type name.
+- Example:
+    Order: {
+      id: number,
+      status: string,
+      items: [{ name: string, price: number }],
+      address: { street: string, zip: string }
+    }
+- For request/response shapes, show field names and their types rather than sample data.
+- Treat diagrams as type definitions, not instance data.
+
+API communication diagram layout:
+- Use this layout when the diagram involves HTTP endpoints, requests, or responses.
+- Place a "Client" rectangle on the left (x ≈ 100) and a "Server" rectangle on the right (x ≈ 700) for each endpoint row.
+- Each endpoint is its own horizontal row. Minimum 250px vertical spacing between rows.
+- Draw a solid arrow from Client → Server labeled with the HTTP method and path (e.g. "POST /utxos/fees").
+- Draw a dashed arrow from Server → Client for the response.
+- Place a text box above the request arrow showing the request schema (query params and/or body shape with typed fields).
+- Place a text box below the response arrow showing the response schema with typed fields.
+- If there are multiple response cases (success, error), stack them as separate dashed arrows with status codes labeled (e.g. "200 OK", "400 Error").
+- Apply type conventions from the "Data model and API diagram conventions" section to all request/response text boxes.

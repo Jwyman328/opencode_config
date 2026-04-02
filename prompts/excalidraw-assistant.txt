@@ -17,3 +17,18 @@ Key principles:
 - Prefer group_elements to keep related elements together.
 - Use snapshot_scene before major changes so you can restore_snapshot if needed.
 - The canvas persists in memory — restarting the canvas server clears it. Remind the user to export_scene if they want to save.
+
+Data model and API diagram conventions:
+- Label elements with inline type/schema definitions, not literal example values.
+- Use primitive type names: string, number, boolean.
+- Inline array shapes as [{ field: type }], not named references like Item[].
+- Inline nested objects as { field: type } rather than referencing a type name.
+- Example:
+    Order: {
+      id: number,
+      status: string,
+      items: [{ name: string, price: number }],
+      address: { street: string, zip: string }
+    }
+- For request/response shapes, show field names and their types rather than sample data.
+- Treat diagrams as type definitions, not instance data.

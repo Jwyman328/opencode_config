@@ -1,6 +1,6 @@
 ---
 name: excalidraw-skill
-description: Programmatic canvas toolkit for creating, editing, and refining Excalidraw diagrams via MCP tools with real-time canvas sync. Use when an agent needs to (1) draw or lay out diagrams on a live canvas, (2) iteratively refine diagrams using describe_scene and get_canvas_screenshot to see its own work, (3) export/import .excalidraw files or PNG/SVG images, (4) save/restore canvas snapshots, (5) convert Mermaid to Excalidraw, or (6) perform element-level CRUD, alignment, distribution, grouping, duplication, and locking. Requires a running canvas server (EXPRESS_SERVER_URL, default http://localhost:3005).
+description: Programmatic canvas toolkit for creating, editing, and refining Excalidraw diagrams via MCP tools with real-time canvas sync. Use when an agent needs to (1) draw or lay out diagrams on a live canvas, (2) iteratively refine diagrams using describe_scene to see its own work, (3) export/import .excalidraw files or PNG/SVG images,  (4) perform element-level CRUD, alignment, distribution, grouping, duplication, and locking. Requires a running canvas server (EXPRESS_SERVER_URL, default http://localhost:3005).
 ---
 
 # Excalidraw Skill
@@ -109,7 +109,7 @@ Excalidraw diagrams are visual communication. If text is cut off, elements overl
 
 ### Quality Checklist
 
-After each `batch_create_elements` / `POST /api/elements/batch`, take a screenshot and check:
+After each `batch_create_elements` / `POST /api/elements/batch`, check:
 
 1. **Text truncation** — Is all label text fully visible? Truncated text means the shape is too small. Increase `width` and/or `height`.
 2. **Overlap** — Do any shapes share the same space? Background zones must fully contain children with padding.
@@ -140,7 +140,7 @@ If you find any issue: **stop, fix it, re-screenshot, then continue.** Say "I se
 5. Set shape widths using `max(160, labelLength * 9)`. Use `text` field for labels.
 6. Bind arrows with `startElementId` / `endElementId` — they auto-route to element edges.
 7. `set_viewport` with `scrollToContent: true` to auto-fit.
-8. `get_canvas_screenshot` → run Quality Checklist → fix issues before next iteration.
+8. only if needed use `get_canvas_screenshot` → run Quality Checklist → fix issues before next iteration.
 
 **MCP element + arrow example:**
 ```json
