@@ -124,14 +124,6 @@
 			},
 			"prompt": "{file:./prompts/sqlite-assistant.txt}"
 		},
-		"excalidraw-assistant": {
-			"description": "Creates and edits Excalidraw diagrams on a live local canvas. Requires the canvas server running at http://localhost:3005 (cd ~/mcp_excalidraw && PORT=3005 npm run canvas).",
-			"mode": "subagent",
-			"tools": {
-				"excalidraw*": true
-			},
-			"prompt": "{file:./prompts/excalidraw-assistant.txt}"
-		},
 		"excalidraw-minimal": {
 			"description": "Minimal Excalidraw agent for simple diagrams. Requires the canvas server running at http://localhost:3005.",
 			"mode": "subagent",
@@ -143,6 +135,19 @@
 			},
 			"prompt": "{file:./prompts/excalidraw-minimal.txt}"
 		},
+		"mermaid-minimal": {
+			"description": "Generates Mermaid diagrams as markdown. No MCP — pure prompt-only. Use for API sequence diagrams, flowcharts, ER diagrams viewable in Neovim.",
+			"mode": "subagent",
+			"tools": {
+				"read": true,
+				"write": true,
+				"edit": true,
+				"bash": false,
+				"grep": true,
+				"glob": false
+			},
+			"prompt": "{file:./prompts/mermaid-minimal.txt}"
+		},
 		"quick-cheap": {
 			"description": "Fast and cost-effective agent using Gemini Flash Lite for rapid responses",
 			"mode": "primary",
@@ -151,7 +156,7 @@
 			"steps": 5,
 			"tools": {
 				"read": true,
-				"write": false,
+				"write": true,
 				"edit": true,
 				"bash": false,
 				"grep": true,
